@@ -10,6 +10,8 @@ from leaderboard import Leaderboard
 from pose_detector import PoseDetector, PoseState
 
 
+import utils.transport
+import utils.session
 ENTER_NAME = "enter_name"
 INTRO = "intro"
 CALIBRATING = "calibrating"
