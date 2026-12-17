@@ -2,8 +2,6 @@
 
 Juego de correr infinito controlado por tu cuerpo mediante la cámara web. Saltá y agachate en la vida real para esquivar obstáculos en una estética cyberpunk.
 
-![Captura del juego](design/render-check.png)
-
 ## Requisitos
 
 - Python 3.10 o superior
