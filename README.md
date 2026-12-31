@@ -1,35 +1,41 @@
 # CYBER-RUN / Skeleton Runner
 
+![Portada de CYBER-RUN: el dinosaurio saltando en una ciudad de neón](docs/portada.webp)
+
 Juego de correr infinito controlado por tu cuerpo mediante la cámara web. Saltá y agachate en la vida real para esquivar obstáculos en una estética cyberpunk.
 
 ## Requisitos
 
 - Python 3.10 o superior
 - Cámara web
-- Archivo de modelo MediaPipe (`models/pose_landmarker_lite.task`)
+
+El modelo de pose de MediaPipe ya viene en `models/pose_landmarker_lite.task`.
 
 ## Instalación
 
+Linux y macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Windows (PowerShell):
+
 ```powershell
-# 1. Crear y activar entorno virtual
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 2. Instalar dependencias
 python -m pip install -r requirements.txt
-
-# 3. Descargar el modelo de pose (solo si usás Python 3.13+)
-#    El juego te va a avisar si falta y darte el link.
-#    Generalmente se descarga automáticamente o podés
-#    bajarlo de:
-#    https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task
-#    Y guardarlo en models/pose_landmarker_lite.task
 ```
+
+`config.py` usa la cámara número 1. Si tenés una sola cámara, poné `CAMERA_INDEX = 0`.
 
 ## Cómo ejecutar
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+Con el entorno virtual activado:
+
+```bash
 python main.py
 ```
 
@@ -67,6 +73,7 @@ Corrés automáticamente. Controlás al dinosaurio con tu cuerpo:
 | ESPACIO / ↑ | Saltar / Empezar / Reiniciar |
 | L | Ver leaderboard (en pantalla de inicio o Game Over) |
 | N | Cambiar de jugador |
+| F | Pantalla completa |
 | ESC / Q | Salir del juego |
 
 ### Obstáculos
@@ -79,7 +86,7 @@ Corrés automáticamente. Controlás al dinosaurio con tu cuerpo:
 ### Puntaje y fin del juego
 
 - El puntaje aumenta con el tiempo y la velocidad
-- Llegar a **250 puntos** = victoria (META SUPERADA)
+- Llegar a **750 puntos** = victoria (META SUPERADA)
 - Si chocás un obstáculo es GAME OVER
 - Tu mejor puntaje por jugador se guarda automáticamente
 
@@ -103,7 +110,7 @@ Todos los valores ajustables están en `config.py`:
 - **Sensibilidad de salto**: `JUMP_MIN_RISE_RATIO`, `JUMP_MIN_UPWARD_VELOCITY_RATIO`
 - **Sensibilidad de agacharse**: `DUCK_TORSO_REDUCTION_RATIO`, `DUCK_SHOULDER_DROP_RATIO`
 - **Velocidad del juego**: `START_SPEED`, `MAX_SPEED`, `SPEED_GAIN_PER_SECOND`
-- **Meta**: `GOAL_SCORE = 250`
+- **Meta**: `GOAL_SCORE = 750`
 
 Si el juego no detecta bien tus movimientos, ajustá esos valores antes de tocar el código de detección.
 
